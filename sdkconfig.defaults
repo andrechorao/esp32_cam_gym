@@ -1,0 +1,38 @@
+# ─── Board & Flash ────────────────────────────────────────────────────────────
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# ─── PSRAM (required for camera frame buffers) ────────────────────────────────
+CONFIG_ESP32_SPIRAM_SUPPORT=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
+CONFIG_SPIRAM_CACHE_WORKAROUND=y
+
+# ─── Partition table ──────────────────────────────────────────────────────────
+CONFIG_PARTITION_TABLE_SINGLE_APP=y
+
+# ─── Wi-Fi ────────────────────────────────────────────────────────────────────
+CONFIG_ESP32_WIFI_STATIC_RX_BUFFER_NUM=10
+CONFIG_ESP32_WIFI_DYNAMIC_RX_BUFFER_NUM=32
+CONFIG_ESP32_WIFI_TX_BUFFER_TYPE_DYNAMIC=y
+
+# ─── HTTP Server ──────────────────────────────────────────────────────────────
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_MAX_URI_LEN=512
+
+# ─── FreeRTOS ─────────────────────────────────────────────────────────────────
+CONFIG_FREERTOS_HZ=1000
+
+# ─── Camera driver ────────────────────────────────────────────────────────────
+CONFIG_OV2640_SUPPORT=y
+
+# ─── XCLK: 8 MHz is the safe maximum for AI-Thinker boards ───────────────────
+# The ESP32 I2S parallel interface has a hard PCLK upper limit of 8 MHz.
+# At 10 MHz XCLK the OV2640 PLL generates a PCLK above this limit, causing
+# the I2S receiver to lose sync and produce NO-SOI on every frame.
+# Source: https://docs.espressif.com/projects/esp-faq/en/latest/
+#         application-solution/camera-application.html
+CONFIG_CAM_XCLK_FREQ_HZ=8000000

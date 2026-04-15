@@ -1,0 +1,9 @@
+## IDF Component Manager manifest for the main app component.
+## The esp32-camera driver is fetched automatically from the Espressif
+## component registry when you run `idf.py build` for the first time.
+
+dependencies:
+  espressif/esp32-camera:
+    version: ">=2.0.0"
+  idf:
+    version: ">=5.0.0"

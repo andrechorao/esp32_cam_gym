@@ -1,0 +1,46 @@
+menu "ESP32-CAM Stream Configuration"
+
+    config WIFI_SSID
+        string "Wi-Fi SSID"
+        default "MyNetwork"
+        help
+            SSID of the Wi-Fi access point to connect to.
+
+    config WIFI_PASSWORD
+        string "Wi-Fi Password"
+        default "MyPassword"
+        help
+            Password for the Wi-Fi access point.
+
+    config WIFI_MAX_RETRY
+        int "Maximum Wi-Fi connection retries"
+        default 5
+        help
+            Number of times to retry connecting before giving up.
+
+    config HTTP_SERVER_PORT
+        int "HTTP server port"
+        default 80
+        help
+            TCP port on which the HTTP server will listen.
+
+    config LED_BLINK_GPIO
+        int "LED blink GPIO number"
+        default 33
+        help
+            GPIO connected to the on-board red LED (GPIO 33 on AI-Thinker).
+            This LED uses inverted logic: LOW = ON, HIGH = OFF.
+
+    config LED_BLINK_PERIOD_MS
+        int "LED blink period (ms)"
+        default 500
+        help
+            Half-period of the LED blink in milliseconds.
+
+    config CAM_XCLK_FREQ_HZ
+        int "Camera XCLK frequency (Hz)"
+        default 8000000
+        help
+            Clock frequency supplied to the OV2640 sensor.
+
+endmenu
